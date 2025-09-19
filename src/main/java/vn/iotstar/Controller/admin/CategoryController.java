@@ -4,6 +4,8 @@ import java.util.*;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -25,6 +27,9 @@ public class CategoryController {
 	
 	@Autowired
 	IFileUploadService fileUploadService;
+	
+	@Autowired
+	MessageSource messageSource;
 	
 	@Value("${upload.path}")
 	private String uploadPath;
@@ -54,7 +59,7 @@ public class CategoryController {
 			model.addAttribute("category", cateModel);
 			return new ModelAndView("admin/categories/addOrEdit", model);
 		}
-		model.addAttribute("message", "Category is not existed!!!!");
+		model.addAttribute("message", messageSource.getMessage("iotstar.message.not.found", null, LocaleContextHolder.getLocale()));
 		return new ModelAndView("forward:/admin/categories", model);
 	}
 
@@ -83,7 +88,8 @@ public class CategoryController {
 		}
 		
 		categoryService.save(entity);
-		String message = cateModel.getIsEdit() ? "Category is Edited!!!!!!!!" : "Category is saved!!!!!!!!!";
+		String messageKey = cateModel.getIsEdit() ? "iotstar.message.edit.success" : "iotstar.message.success";
+		String message = messageSource.getMessage(messageKey, null, LocaleContextHolder.getLocale());
 		model.addAttribute("message", message);
 		return new ModelAndView("forward:/admin/categories/searchpaginated", model);
 	}
@@ -91,7 +97,7 @@ public class CategoryController {
 	@GetMapping("delete/{cateId}")
 	public ModelAndView delete(ModelMap model, @PathVariable("cateId") Long id) {
 		categoryService.deleteById(id);
-		model.addAttribute("message", "Category is deleted!!!!!!!");
+		model.addAttribute("message", messageSource.getMessage("iotstar.message.delete.success", null, LocaleContextHolder.getLocale()));
 		return new ModelAndView("forward:/admin/categories/searchpaginated", model);
 	}
 

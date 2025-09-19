@@ -27,6 +27,24 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
                         </li>
+                        <!-- Language Switcher -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-globe"></i> <span th:text="#{iotstar.value.language}">Language</span>
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/admin/categories/searchpaginated(language=en)}">
+                                        <i class="flag-icon flag-icon-us me-2"></i>English
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" th:href="@{/admin/categories/searchpaginated(language=vi_VN)}">
+                                        <i class="flag-icon flag-icon-vn me-2"></i>Tiếng Việt
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
                         <li class="nav-item">
                             <a class="nav-link" href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
                         </li>
