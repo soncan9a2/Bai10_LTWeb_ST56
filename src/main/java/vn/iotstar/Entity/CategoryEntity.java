@@ -17,7 +17,7 @@ public class CategoryEntity implements Serializable{
 	@Column(name = "cate_id")
 	private Long cateId;
 	
-	@Column(name = "cate_name", length = 200, columnDefinition = "nvarchar(200) not null")
+	@Column(name = "cate_name", length = 200, nullable = false)
 	private String cateName;
 	
 	@Column(name = "icons", length = 500)

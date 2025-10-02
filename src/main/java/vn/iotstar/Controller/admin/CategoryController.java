@@ -65,7 +65,7 @@ public class CategoryController {
 
 	@PostMapping("saveOrUpdate")
 	public ModelAndView saveOrUpdate(ModelMap model,
-			@Valid @ModelAttribute("category") CategoryModel cateModel,
+			@Valid @ModelAttribute("category") CategoryModel cateModel, 
 			BindingResult result) {
 		if (result.hasErrors()) {
 			return new ModelAndView("admin/categories/addOrEdit");
@@ -74,7 +74,6 @@ public class CategoryController {
 		CategoryEntity entity = new CategoryEntity();
 		BeanUtils.copyProperties(cateModel, entity);
 		
-		// Xử lý upload file icon
 		if (cateModel.getIconFile() != null && !cateModel.getIconFile().isEmpty()) {
 			String fileName = fileUploadService.uploadFile(cateModel.getIconFile(), uploadPath);
 			if (fileName != null) {
@@ -82,9 +81,8 @@ public class CategoryController {
 			}
 		}
 		
-		// Set default values
 		if (entity.getStatus() == null) {
-			entity.setStatus(1); // Active by default
+			entity.setStatus(1);
 		}
 		
 		categoryService.save(entity);

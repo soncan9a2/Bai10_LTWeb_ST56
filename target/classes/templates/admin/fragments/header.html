@@ -7,9 +7,12 @@
     <div th:fragment="header">
         <nav class="navbar navbar-expand-lg">
             <div class="container-fluid">
-                <a class="navbar-brand d-flex align-items-center" href="#">
-                    <img th:src="@{/images/logo/avatar.jpg}" alt="Avatar" class="avatar me-3">
-                    <span>Category Management System</span>
+                <a class="navbar-brand d-flex align-items-center" href="/admin/home">
+                    <img th:src="@{/images/logo/avatar.jpg}" alt="Huỳnh Thanh Nhân" class="avatar me-3">
+                    <div>
+                        <span class="fw-bold">IoTStar Management</span>
+                        <small class="d-block text-muted">23110280 - Huỳnh Thanh Nhân</small>
+                    </div>
                 </a>
                 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -19,13 +22,13 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="fas fa-home"></i> Dashboard</a>
+                            <a class="nav-link" href="/admin/home"><i class="fas fa-home"></i> Dashboard</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="fas fa-user"></i> Profile</a>
+                            <a class="nav-link" href="/admin/categories/list"><i class="fas fa-tags"></i> Danh mục</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="fas fa-cog"></i> Settings</a>
+                            <a class="nav-link" href="/admin/products/list"><i class="fas fa-box"></i> Sản phẩm</a>
                         </li>
                         <!-- Language Switcher -->
                         <li class="nav-item dropdown">
@@ -46,7 +49,7 @@
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            <a class="nav-link" href="/logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
                         </li>
                     </ul>
                 </div>

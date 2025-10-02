@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{user/layout-user}">
+<head>
+    <title th:text="${pageTitle} + ' - IoTStar'">Hồ sơ - IoTStar</title>
+    <style>
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        .avatar-upload {
+            position: relative;
+            display: inline-block;
+        }
+        .avatar-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .avatar-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Profile Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-user me-2 text-primary"></i>
+                    Hồ sơ cá nhân
+                </h2>
+                <p class="text-muted mb-0">Quản lý thông tin cá nhân của bạn</p>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <form th:action="@{/user/profile}" th:object="${userProfile}" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <!-- Avatar Section -->
+                <div class="col-md-4 mb-4">
+                    <div class="profile-card text-center">
+                        <h5 class="mb-3">
+                            <i class="fas fa-camera me-2"></i>Ảnh đại diện
+                        </h5>
+                        <div class="avatar-upload mb-3">
+                            <img th:src="@{/images/logo/avatar.jpg}" alt="Avatar" class="avatar-preview" id="avatarPreview">
+                            <input type="file" name="avatarFile" id="avatarFile" accept="image/*" onchange="previewImage(this)">
+                        </div>
+                        <p class="text-muted small">
+                            <i class="fas fa-info-circle me-1"></i>
+                            JPG, PNG, GIF tối đa 5MB
+                        </p>
+                        <div th:if="${#fields.hasErrors('avatarFile')}" class="text-danger">
+                            <small th:errors="*{avatarFile}"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Information -->
+                <div class="col-md-8 mb-4">
+                    <div class="profile-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-edit me-2"></i>Thông tin cá nhân
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fullName" class="form-label">
+                                    <i class="fas fa-user me-1"></i>Họ và tên *
+                                </label>
+                                <input type="text" class="form-control" id="fullName" th:field="*{fullName}" placeholder="Nhập họ và tên">
+                                <div th:if="${#fields.hasErrors('fullName')}" class="text-danger mt-1">
+                                    <small th:errors="*{fullName}"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i>Email *
+                                </label>
+                                <input type="email" class="form-control" id="email" th:field="*{email}" placeholder="Nhập email">
+                                <div th:if="${#fields.hasErrors('email')}" class="text-danger mt-1">
+                                    <small th:errors="*{email}"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phoneNumber" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>Số điện thoại
+                                </label>
+                                <input type="tel" class="form-control" id="phoneNumber" th:field="*{phoneNumber}" placeholder="Nhập số điện thoại">
+                                <div th:if="${#fields.hasErrors('phoneNumber')}" class="text-danger mt-1">
+                                    <small th:errors="*{phoneNumber}"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="dateOfBirth" class="form-label">
+                                    <i class="fas fa-calendar me-1"></i>Ngày sinh *
+                                </label>
+                                <input type="date" class="form-control" id="dateOfBirth" th:field="*{dateOfBirth}">
+                                <div th:if="${#fields.hasErrors('dateOfBirth')}" class="text-danger mt-1">
+                                    <small th:errors="*{dateOfBirth}"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i>Địa chỉ *
+                            </label>
+                            <textarea class="form-control" id="address" th:field="*{address}" rows="3" placeholder="Nhập địa chỉ đầy đủ"></textarea>
+                            <div th:if="${#fields.hasErrors('address')}" class="text-danger mt-1">
+                                <small th:errors="*{address}"></small>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="bio" class="form-label">
+                                <i class="fas fa-info-circle me-1"></i>Giới thiệu bản thân
+                            </label>
+                            <textarea class="form-control" id="bio" th:field="*{bio}" rows="3" placeholder="Giới thiệu ngắn gọn về bản thân"></textarea>
+                            <div th:if="${#fields.hasErrors('bio')}" class="text-danger mt-1">
+                                <small th:errors="*{bio}"></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <div class="profile-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-share-alt me-2"></i>Liên kết mạng xã hội
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="website" class="form-label">
+                                    <i class="fas fa-globe me-1"></i>Website
+                                </label>
+                                <input type="url" class="form-control" id="website" th:field="*{website}" placeholder="https://example.com">
+                                <div th:if="${#fields.hasErrors('website')}" class="text-danger mt-1">
+                                    <small th:errors="*{website}"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="twitterHandle" class="form-label">
+                                    <i class="fab fa-twitter me-1"></i>Twitter
+                                </label>
+                                <input type="text" class="form-control" id="twitterHandle" th:field="*{twitterHandle}" placeholder="@username">
+                                <div th:if="${#fields.hasErrors('twitterHandle')}" class="text-danger mt-1">
+                                    <small th:errors="*{twitterHandle}"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">
+                                <i class="fas fa-envelope-open me-1"></i>Email liên hệ
+                            </label>
+                            <input type="email" class="form-control" id="contactEmail" th:field="*{contactEmail}" placeholder="contact@example.com">
+                            <div th:if="${#fields.hasErrors('contactEmail')}" class="text-danger mt-1">
+                                <small th:errors="*{contactEmail}"></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="profile-card">
+                        <div class="d-flex justify-content-between">
+                            <a href="/user/dashboard" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Cập nhật hồ sơ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatarPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

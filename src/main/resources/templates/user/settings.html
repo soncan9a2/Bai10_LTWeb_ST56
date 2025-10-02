@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{user/layout-user}">
+<head>
+    <title th:text="${pageTitle} + ' - IoTStar'">Cài đặt - IoTStar</title>
+    <style>
+        .settings-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        .settings-section {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .settings-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Settings Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-cog me-2 text-primary"></i>
+                    Cài đặt
+                </h2>
+                <p class="text-muted mb-0">Tùy chỉnh trải nghiệm sử dụng của bạn</p>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <form th:action="@{/user/settings}" th:object="${settings}" method="post">
+            <div class="row">
+                <!-- Notification Settings -->
+                <div class="col-md-6 mb-4">
+                    <div class="settings-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-bell me-2"></i>Thông báo
+                        </h5>
+                        
+                        <div class="settings-section">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="emailNotifications" th:field="*{emailNotifications}">
+                                <label class="form-check-label" for="emailNotifications">
+                                    <i class="fas fa-envelope me-2"></i>Thông báo qua email
+                                </label>
+                            </div>
+                            
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="smsNotifications" th:field="*{smsNotifications}">
+                                <label class="form-check-label" for="smsNotifications">
+                                    <i class="fas fa-sms me-2"></i>Thông báo qua SMS
+                                </label>
+                            </div>
+                            
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="pushNotifications" th:field="*{pushNotifications}">
+                                <label class="form-check-label" for="pushNotifications">
+                                    <i class="fas fa-mobile-alt me-2"></i>Thông báo push
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div th:if="${#fields.hasErrors('emailNotifications') || #fields.hasErrors('smsNotifications') || #fields.hasErrors('pushNotifications')}" class="text-danger">
+                            <small th:errors="*{emailNotifications}"></small>
+                            <small th:errors="*{smsNotifications}"></small>
+                            <small th:errors="*{pushNotifications}"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="col-md-6 mb-4">
+                    <div class="settings-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-shield-alt me-2"></i>Quyền riêng tư
+                        </h5>
+                        
+                        <div class="settings-section">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="showProfile" th:field="*{showProfile}">
+                                <label class="form-check-label" for="showProfile">
+                                    <i class="fas fa-user me-2"></i>Hiển thị hồ sơ công khai
+                                </label>
+                            </div>
+                            
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="showEmail" th:field="*{showEmail}">
+                                <label class="form-check-label" for="showEmail">
+                                    <i class="fas fa-envelope me-2"></i>Hiển thị email
+                                </label>
+                            </div>
+                            
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="showPhone" th:field="*{showPhone}">
+                                <label class="form-check-label" for="showPhone">
+                                    <i class="fas fa-phone me-2"></i>Hiển thị số điện thoại
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language & Region -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="settings-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-globe me-2"></i>Ngôn ngữ & Khu vực
+                        </h5>
+                        
+                        <div class="settings-section">
+                            <div class="mb-3">
+                                <label for="language" class="form-label">
+                                    <i class="fas fa-language me-1"></i>Ngôn ngữ *
+                                </label>
+                                <select class="form-select" id="language" th:field="*{language}">
+                                    <option value="vi">Tiếng Việt</option>
+                                    <option value="en">English</option>
+                                    <option value="ja">日本語</option>
+                                    <option value="ko">한국어</option>
+                                    <option value="zh">中文</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('language')}" class="text-danger mt-1">
+                                    <small th:errors="*{language}"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="timezone" class="form-label">
+                                    <i class="fas fa-clock me-1"></i>Múi giờ *
+                                </label>
+                                <select class="form-select" id="timezone" th:field="*{timezone}">
+                                    <option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh</option>
+                                    <option value="Asia/Bangkok">Asia/Bangkok</option>
+                                    <option value="Asia/Tokyo">Asia/Tokyo</option>
+                                    <option value="Asia/Seoul">Asia/Seoul</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('timezone')}" class="text-danger mt-1">
+                                    <small th:errors="*{timezone}"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="dateFormat" class="form-label">
+                                    <i class="fas fa-calendar me-1"></i>Định dạng ngày *
+                                </label>
+                                <select class="form-select" id="dateFormat" th:field="*{dateFormat}">
+                                    <option value="dd/MM/yyyy">dd/MM/yyyy</option>
+                                    <option value="MM/dd/yyyy">MM/dd/yyyy</option>
+                                    <option value="yyyy-MM-dd">yyyy-MM-dd</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('dateFormat')}" class="text-danger mt-1">
+                                    <small th:errors="*{dateFormat}"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="col-md-6 mb-4">
+                    <div class="settings-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-lock me-2"></i>Bảo mật
+                        </h5>
+                        
+                        <div class="settings-section">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="twoFactorAuth" th:field="*{twoFactorAuth}">
+                                <label class="form-check-label" for="twoFactorAuth">
+                                    <i class="fas fa-key me-2"></i>Xác thực 2 yếu tố
+                                </label>
+                            </div>
+                            
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="loginFromNewDevice" th:field="*{loginFromNewDevice}">
+                                <label class="form-check-label" for="loginFromNewDevice">
+                                    <i class="fas fa-desktop me-2"></i>Thông báo đăng nhập từ thiết bị mới
+                                </label>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="sessionTimeout" class="form-label">
+                                    <i class="fas fa-hourglass-half me-1"></i>Thời gian timeout (phút) *
+                                </label>
+                                <input type="number" class="form-control" id="sessionTimeout" th:field="*{sessionTimeout}" min="5" max="60">
+                                <div th:if="${#fields.hasErrors('sessionTimeout')}" class="text-danger mt-1">
+                                    <small th:errors="*{sessionTimeout}"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Display Settings -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="settings-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-palette me-2"></i>Giao diện
+                        </h5>
+                        
+                        <div class="settings-section">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="darkMode" th:field="*{darkMode}">
+                                <label class="form-check-label" for="darkMode">
+                                    <i class="fas fa-moon me-2"></i>Chế độ tối
+                                </label>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="theme" class="form-label">
+                                    <i class="fas fa-paint-brush me-1"></i>Chủ đề *
+                                </label>
+                                <select class="form-select" id="theme" th:field="*{theme}">
+                                    <option value="default">Mặc định</option>
+                                    <option value="blue">Xanh dương</option>
+                                    <option value="green">Xanh lá</option>
+                                    <option value="purple">Tím</option>
+                                    <option value="orange">Cam</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('theme')}" class="text-danger mt-1">
+                                    <small th:errors="*{theme}"></small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="fontSize" class="form-label">
+                                    <i class="fas fa-font me-1"></i>Kích thước font (px) *
+                                </label>
+                                <input type="number" class="form-control" id="fontSize" th:field="*{fontSize}" min="10" max="24">
+                                <div th:if="${#fields.hasErrors('fontSize')}" class="text-danger mt-1">
+                                    <small th:errors="*{fontSize}"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Settings -->
+                <div class="col-md-6 mb-4">
+                    <div class="settings-card">
+                        <h5 class="mb-3">
+                            <i class="fas fa-database me-2"></i>Dữ liệu
+                        </h5>
+                        
+                        <div class="settings-section">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="dataRetention" th:field="*{dataRetention}">
+                                <label class="form-check-label" for="dataRetention">
+                                    <i class="fas fa-save me-2"></i>Lưu trữ dữ liệu
+                                </label>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="retentionDays" class="form-label">
+                                    <i class="fas fa-calendar-alt me-1"></i>Thời gian lưu trữ (ngày) *
+                                </label>
+                                <input type="number" class="form-control" id="retentionDays" th:field="*{retentionDays}" min="30" max="365">
+                                <div th:if="${#fields.hasErrors('retentionDays')}" class="text-danger mt-1">
+                                    <small th:errors="*{retentionDays}"></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="settings-card">
+                        <div class="d-flex justify-content-between">
+                            <a href="/user/dashboard" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Lưu cài đặt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

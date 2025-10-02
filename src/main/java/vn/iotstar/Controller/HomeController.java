@@ -8,11 +8,11 @@ public class HomeController {
     
     @GetMapping("/")
     public String home() {
-        return "index";
+        return "redirect:/login";
     }
     
     @GetMapping("/admin")
     public String admin() {
-        return "redirect:/admin/categories/searchpaginated";
-    }
+        return "redirect:/admin/home";
+    } 
 }

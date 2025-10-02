@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <div th:fragment="footer">
+        <div class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <img th:src="@{/images/logo/avatar.jpg}" alt="Huỳnh Thanh Nhân" class="avatar me-3">
+                            <div>
+                                <h6 class="mb-1">IoTStar User System</h6>
+                                <small class="opacity-75">Spring Boot + Thymeleaf + H2 Database</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="student-info">
+                            <h6 class="mb-1">
+                                <i class="fas fa-user-graduate me-2"></i>Thông tin sinh viên
+                            </h6>
+                            <p class="mb-1"><strong>Họ tên:</strong> Huỳnh Thanh Nhân</p>
+                            <p class="mb-1"><strong>MSSV:</strong> 23110280</p>
+                            <small class="opacity-75">© 2024 - Spring Boot Validator & Interceptor</small>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-3 opacity-25">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <small class="opacity-75">
+                            <i class="fas fa-code me-2"></i>IoTStar User System - 
+                            <i class="fas fa-shield-alt me-2"></i>Validator & Interceptor - 
+                            <i class="fas fa-database me-2"></i>H2 Database
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

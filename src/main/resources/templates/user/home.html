@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{user/layout-user}">
+<head>
+    <title th:text="${pageTitle} + ' - IoTStar'">Trang người dùng - IoTStar</title>
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .stats-section {
+            background: #f8f9fa;
+            padding: 3rem 0;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+
+    <div layout:fragment="content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-4 fw-bold mb-4">
+                            <i class="fas fa-user-circle me-3"></i>
+                            Chào mừng đến IoTStar
+                        </h1>
+                        <p class="lead mb-4">
+                            Hệ thống quản lý IoT chuyên nghiệp
+                        </p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <span class="badge bg-light text-dark fs-6 px-3 py-2">
+                                <i class="fas fa-user me-2"></i>Người dùng
+                            </span>
+                            <span class="badge bg-light text-dark fs-6 px-3 py-2">
+                                <i class="fas fa-shield-alt me-2"></i>Bảo mật cao
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="fw-bold mb-3">Tính năng</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-mobile-alt feature-icon"></i>
+                            <h5 class="card-title">Thiết bị IoT</h5>
+                            <p class="card-text text-muted">
+                                Quản lý thiết bị IoT thông minh
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-chart-line feature-icon"></i>
+                            <h5 class="card-title">Theo dõi dữ liệu</h5>
+                            <p class="card-text text-muted">
+                                Phân tích dữ liệu IoT trực quan
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-cog feature-icon"></i>
+                            <h5 class="card-title">Tùy chỉnh</h5>
+                            <p class="card-text text-muted">
+                                Cấu hình thiết bị theo nhu cầu
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <p class="text-muted mb-0">Thiết bị IoT</p>
+                    </div>
+                </div>
+                <div class="col-md-3"> 
+                    <div class="stat-item">
+                        <div class="stat-number">1,200+</div>
+                        <p class="text-muted mb-0">Người dùng</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <p class="text-muted mb-0">Danh mục</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">99%</div>
+                        <p class="text-muted mb-0">Hài lòng</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold mb-3">Bắt đầu ngay</h3>
+                    <button class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Khám phá
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+</body>
+</html>

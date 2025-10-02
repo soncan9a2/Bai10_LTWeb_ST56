@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{user/layout-user}">
+<head>
+    <title th:text="${pageTitle} + ' - IoTStar'">Dashboard - IoTStar</title>
+    <style>
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+        }
+        .stat-icon {
+            font-size: 3rem;
+            opacity: 0.8;
+        }
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Dashboard Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-tachometer-alt me-2 text-primary"></i>
+                    Dashboard
+                </h2>
+                <p class="text-muted mb-0">Tổng quan hoạt động của bạn</p>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-success fs-6">
+                    <i class="fas fa-user me-1"></i>
+                    USER
+                </span>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-eye stat-icon"></i>
+                    <h3 class="mt-2 mb-1">1,234</h3>
+                    <p class="mb-0">Lượt xem</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-download stat-icon"></i>
+                    <h3 class="mt-2 mb-1">56</h3>
+                    <p class="mb-0">Tải xuống</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-heart stat-icon"></i>
+                    <h3 class="mt-2 mb-1">89</h3>
+                    <p class="mb-0">Yêu thích</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card text-center">
+                    <i class="fas fa-star stat-icon"></i>
+                    <h3 class="mt-2 mb-1">4.8</h3>
+                    <p class="mb-0">Đánh giá</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Activities -->
+        <div class="row">
+            <div class="col-md-8 mb-4">
+                <div class="chart-container">
+                    <h5 class="mb-3">
+                        <i class="fas fa-chart-line me-2"></i>Hoạt động gần đây
+                    </h5>
+                    <div class="text-center py-5">
+                        <i class="fas fa-chart-area fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Biểu đồ hoạt động sẽ được hiển thị ở đây</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="chart-container">
+                    <h5 class="mb-3">
+                        <i class="fas fa-bell me-2"></i>Thông báo
+                    </h5>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Chào mừng!</div>
+                                <small>Chào mừng bạn đến với IoTStar</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">Mới</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Cập nhật hệ thống</div>
+                                <small>Hệ thống đã được cập nhật</small>
+                            </div>
+                            <span class="badge bg-secondary rounded-pill">2h</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">Bảo mật</div>
+                                <small>Đã bật xác thực 2FA</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill">1d</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-12">
+                <div class="chart-container">
+                    <h5 class="mb-3">
+                        <i class="fas fa-bolt me-2"></i>Thao tác nhanh
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <a href="/user/profile" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-user me-2"></i>Cập nhật hồ sơ
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/user/settings" class="btn btn-outline-success w-100">
+                                <i class="fas fa-cog me-2"></i>Cài đặt
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/user/upload" class="btn btn-outline-info w-100">
+                                <i class="fas fa-upload me-2"></i>Upload file
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/search" class="btn btn-outline-warning w-100">
+                                <i class="fas fa-search me-2"></i>Tìm kiếm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

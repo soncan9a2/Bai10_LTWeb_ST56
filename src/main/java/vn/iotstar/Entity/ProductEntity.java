@@ -21,7 +21,7 @@ public class ProductEntity implements Serializable {
     @Column(name = "product_id")
     private Long productId;
 
-    @Column(name = "product_name", length = 500, columnDefinition = "nvarchar(500) not null")
+    @Column(name = "product_name", length = 500, nullable = false)
     private String productName;
 
     @Column(nullable = false)
@@ -33,7 +33,7 @@ public class ProductEntity implements Serializable {
     @Column(length = 200)
     private String images;
 
-    @Column(columnDefinition = "nvarchar(500) not null")
+    @Column(length = 500, nullable = false)
     private String description;
 
     @Column(nullable = false)
